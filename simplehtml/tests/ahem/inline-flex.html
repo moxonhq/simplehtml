@@ -1,0 +1,17 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>*{box-sizing:border-box}body{font-size:10px;line-height:20px;margin:8px}
+.f{display:inline-flex;align-items:center}.i{width:16px;height:16px}
+#a{gap:8px;height:40px;width:200px;justify-content:center}
+#tabs{display:flex;gap:8px;height:48px;padding-top:8px;overflow:hidden;margin:0;list-style:none}
+#tabs li{display:flex;flex-direction:column;align-items:center;overflow:hidden}
+#tabs a{height:32px;padding:6px 8px;margin-bottom:8px;position:relative}
+#tabs a::after{content:"";position:absolute;inset:auto 0 0;height:2px}
+.t{overflow:hidden;white-space:nowrap}.t::before{content:attr(data-c);display:block;height:0;visibility:hidden}
+</style></head><body>
+<div id="p1">xx <span id="a" class="f"><b id="a1">x</b><span id="a2">inline flex</span></span> after</div>
+<ul id="tabs"><li id="t1"><a class="f" id="l1"><span class="f" id="i1" style="margin-right:8px"><i class="i" id="s1"></i></span><span class="t" id="x1" data-c="Code">Code</span></a></li><li id="t2"><a class="f" id="l2"><span class="t" id="x2" data-c="Issues">Issues</span><span id="n2" style="display:flex;margin-left:8px">191</span></a></li></ul>
+<div id="p2">base <span class="f" id="b"><i class="i" id="b1"></i><span id="b2">icon</span></span> line</div>
+<div id="p3">two <span class="f" id="c" style="flex-direction:column"><span id="c1">first</span><span id="c2">second</span></span> lines</div>
+<div id="p4" style="width:120px"><span class="f" id="d"><span id="d1">shrinks to fit in</span></span></div>
+<div id="p5" style="display:flex"><span class="f" id="e" style="gap:4px"><i class="i" id="e1"></i><span id="e2">item</span></span><span id="e3" class="f" style="flex:1">grow</span></div>
+<div id="p6">grid <span id="g" style="display:inline-grid;grid-template-columns:20px 30px"><span id="g1">x</span><span id="g2">y</span></span></div>
+</body></html>

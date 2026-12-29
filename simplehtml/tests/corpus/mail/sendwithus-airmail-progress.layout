@@ -9,24 +9,24 @@ text 132,34 16px "Bisevub Lozi"
 fill 0,51 505x558 [255, 255, 255, 255]
 text 102,107 30px "Kod'fe dinaru komag!"
 fill 19,146 447x67 [255, 254, 234, 255]
-fill 20,146 99x66 [242, 255, 235, 255]
+fill 20,146 100x66 [242, 255, 235, 255]
 image 37,168 12x23 node 34
-text 48,184 15px "\u{a0}"
+text 49,184 15px "\u{a0}"
 text 56,184 15px "Mege\u{a0}1"
-fill 118,146 99x66 [242, 255, 235, 255]
-image 136,168 12x23 node 39
-text 147,184 15px "\u{a0}"
-text 155,184 15px "Mege\u{a0}9"
-fill 217,146 113x66 [242, 255, 235, 255]
-image 238,168 12x23 node 44
-text 257,184 15px "\u{a0}"
-text 264,184 15px "Mege\u{a0}6"
+fill 119,146 100x66 [242, 255, 235, 255]
+image 137,168 12x23 node 39
+text 148,184 15px "\u{a0}"
+text 156,184 15px "Mege\u{a0}9"
+fill 219,146 111x66 [242, 255, 235, 255]
+image 239,168 12x23 node 44
+text 258,184 15px "\u{a0}"
+text 265,184 15px "Mege\u{a0}6"
 fill 330,146 136x66 [255, 253, 224, 255]
 text 374,173 16px "Mege\u{a0}4"
 text 366,196 16px "Miz Delu"
 border 19,146 447x67 [1.0, 1.0, 1.0, 1.0]
-fill 118,146 1x67 [179, 179, 179, 255]
-fill 217,146 1x67 [179, 179, 179, 255]
+fill 119,146 1x67 [179, 179, 179, 255]
+fill 218,146 1x67 [179, 179, 179, 255]
 fill 329,146 1x67 [179, 179, 179, 255]
 text 49,264 17px "6 ja 4 wenum cezadeheh"
 text 51,296 14px "Kogeb sajum cadus hor rubo, runeheroter tupicusedi muce."
@@ -67,24 +67,24 @@ text 204,34 16px "Bisevub Lozi"
 fill 48,51 505x558 [255, 255, 255, 255]
 text 150,107 30px "Kod'fe dinaru komag!"
 fill 66,146 447x67 [255, 254, 234, 255]
-fill 67,146 99x66 [242, 255, 235, 255]
-image 84,168 12x23 node 34
+fill 67,146 100x66 [242, 255, 235, 255]
+image 85,168 12x23 node 34
 text 96,184 15px "\u{a0}"
-text 103,184 15px "Mege\u{a0}1"
-fill 166,146 99x66 [242, 255, 235, 255]
-image 183,168 12x23 node 39
-text 195,184 15px "\u{a0}"
-text 202,184 15px "Mege\u{a0}9"
-fill 265,146 113x66 [242, 255, 235, 255]
-image 285,168 12x23 node 44
-text 304,184 15px "\u{a0}"
-text 312,184 15px "Mege\u{a0}6"
+text 104,184 15px "Mege\u{a0}1"
+fill 167,146 100x66 [242, 255, 235, 255]
+image 184,168 12x23 node 39
+text 196,184 15px "\u{a0}"
+text 203,184 15px "Mege\u{a0}9"
+fill 266,146 111x66 [242, 255, 235, 255]
+image 286,168 12x23 node 44
+text 305,184 15px "\u{a0}"
+text 313,184 15px "Mege\u{a0}6"
 fill 377,146 136x66 [255, 253, 224, 255]
 text 421,173 16px "Mege\u{a0}4"
 text 413,196 16px "Miz Delu"
 border 66,146 447x67 [1.0, 1.0, 1.0, 1.0]
-fill 165,146 1x67 [179, 179, 179, 255]
-fill 264,146 1x67 [179, 179, 179, 255]
+fill 166,146 1x67 [179, 179, 179, 255]
+fill 266,146 1x67 [179, 179, 179, 255]
 fill 377,146 1x67 [179, 179, 179, 255]
 text 96,264 17px "6 ja 4 wenum cezadeheh"
 text 98,296 14px "Kogeb sajum cadus hor rubo, runeheroter tupicusedi muce."
@@ -125,24 +125,24 @@ text 204,34 16px "Bisevub Lozi"
 fill 198,51 505x558 [255, 255, 255, 255]
 text 300,107 30px "Kod'fe dinaru komag!"
 fill 216,146 447x67 [255, 254, 234, 255]
-fill 217,146 99x66 [242, 255, 235, 255]
-image 234,168 12x23 node 34
+fill 217,146 100x66 [242, 255, 235, 255]
+image 235,168 12x23 node 34
 text 246,184 15px "\u{a0}"
-text 253,184 15px "Mege\u{a0}1"
-fill 316,146 99x66 [242, 255, 235, 255]
-image 333,168 12x23 node 39
-text 345,184 15px "\u{a0}"
-text 352,184 15px "Mege\u{a0}9"
-fill 415,146 113x66 [242, 255, 235, 255]
-image 435,168 12x23 node 44
-text 454,184 15px "\u{a0}"
-text 462,184 15px "Mege\u{a0}6"
+text 254,184 15px "Mege\u{a0}1"
+fill 317,146 100x66 [242, 255, 235, 255]
+image 334,168 12x23 node 39
+text 346,184 15px "\u{a0}"
+text 353,184 15px "Mege\u{a0}9"
+fill 416,146 111x66 [242, 255, 235, 255]
+image 436,168 12x23 node 44
+text 455,184 15px "\u{a0}"
+text 463,184 15px "Mege\u{a0}6"
 fill 527,146 136x66 [255, 253, 224, 255]
 text 571,173 16px "Mege\u{a0}4"
 text 563,196 16px "Miz Delu"
 border 216,146 447x67 [1.0, 1.0, 1.0, 1.0]
-fill 315,146 1x67 [179, 179, 179, 255]
-fill 414,146 1x67 [179, 179, 179, 255]
+fill 316,146 1x67 [179, 179, 179, 255]
+fill 416,146 1x67 [179, 179, 179, 255]
 fill 527,146 1x67 [179, 179, 179, 255]
 text 246,264 17px "6 ja 4 wenum cezadeheh"
 text 248,296 14px "Kogeb sajum cadus hor rubo, runeheroter tupicusedi muce."

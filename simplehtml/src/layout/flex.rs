@@ -3,8 +3,9 @@
 //! `justify-content` and `gap`, aligned by `align-items` and `align-self`.
 //!
 //! Left out: `order`, baseline alignment (taken as `flex-start`),
-//! `align-content` (lines are packed at the start), wrapped columns, and
-//! `min-height` (CSS's automatic minimum, the content's height, is used).
+//! `align-content` (lines are packed at the start), wrapped columns, and an
+//! item's `min-height` in a column (CSS's automatic minimum, the content's
+//! height, is used).
 
 use super::*;
 use crate::style::{Align, Flex, FlexDirection, Justify};
@@ -276,7 +277,7 @@ impl Engine<'_> {
     }
 
     /// Flex container `id`'s content, its content box at (`x`, `y`), `w`
-    /// wide and, where it's given, `height` high.
+    /// wide and, where it's given, `height` high, and at least `least` high.
     #[allow(clippy::too_many_arguments)]
     pub(super) fn flex(
         &mut self,
@@ -287,6 +288,7 @@ impl Engine<'_> {
         y: f32,
         w: f32,
         height: Option<f32>,
+        least: f32,
         opacity: f32,
     ) -> Laid {
         if !self.spend() || !self.descend() {
@@ -295,10 +297,10 @@ impl Engine<'_> {
         let f = self.flex_of(id).clone();
         let laid = match f.direction {
             FlexDirection::Row | FlexDirection::RowReverse => {
-                self.flex_row(id, kids, link, x, y, w, height, opacity, &f)
+                self.flex_row(id, kids, link, x, y, w, height, least, opacity, &f)
             }
             FlexDirection::Column | FlexDirection::ColumnReverse => {
-                self.flex_column(id, kids, link, x, y, w, height, opacity, &f)
+                self.flex_column(id, kids, link, x, y, w, height, least, opacity, &f)
             }
         };
         self.ascend();
@@ -315,6 +317,7 @@ impl Engine<'_> {
         y: f32,
         w: f32,
         height: Option<f32>,
+        least: f32,
         opacity: f32,
         f: &Flex,
     ) -> Laid {
@@ -377,8 +380,8 @@ impl Engine<'_> {
             }
             let mut cross =
                 line.iter().map(|it| it.cross + it.cross_before + it.cross_after).fold(0.0, f32::max);
-            if single && let Some(h) = height {
-                cross = h;
+            if single {
+                cross = height.unwrap_or(cross).max(least);
             }
             // Stretched items as high as their line.
             for i in 0..line.len() {
@@ -391,7 +394,8 @@ impl Engine<'_> {
                 let s = self.style(c);
                 let draws = s.visible
                     && (!s.background.is_transparent() || s.border.iter().any(|b| b.used_width() > 0.0));
-                if !draws {
+                // What's in a flex or grid container goes by its height too.
+                if !draws && !s.is_flex() && !s.is_grid() {
                     // Nothing drawn at its height: only its box is taller.
                     let (from, to) = (line[i].from.boxes, line[i].to.boxes);
                     for (n, r, _) in &mut self.sink.boxes[from..to] {
@@ -426,7 +430,8 @@ impl Engine<'_> {
                 }
                 let iy = it.at.1 + dy;
                 if out.first_baseline.is_none() {
-                    out.first_baseline = it.laid.first_baseline.map(|b| b + iy);
+                    // One with no line in it, an icon say, stands on its bottom edge.
+                    out.first_baseline = Some(it.laid.first_baseline.unwrap_or(it.cross) + iy);
                 }
                 out.last_baseline = it.laid.last_baseline.map(|b| b + iy).or(out.last_baseline);
             }
@@ -507,6 +512,7 @@ impl Engine<'_> {
         y: f32,
         w: f32,
         height: Option<f32>,
+        least: f32,
         opacity: f32,
         f: &Flex,
     ) -> Laid {
@@ -521,11 +527,12 @@ impl Engine<'_> {
             items.push(it);
         }
         // Without a height, the column is as high as its items: nothing to
-        // grow into or shrink from.
+        // grow into or shrink from, unless its `min-height` is more.
         let avail = height.unwrap_or_else(|| {
             items.iter().map(Item::outer_hypothetical).sum::<f32>()
                 + f.row_gap * items.len().saturating_sub(1) as f32
         });
+        let avail = avail.max(least);
         resolve(&mut items, avail, f.row_gap);
         let (mut at, between) = justify(&mut items, avail, f.row_gap, f.justify, reverse);
         let mut out = Laid::default();

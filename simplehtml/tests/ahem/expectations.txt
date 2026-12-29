@@ -50,3 +50,7 @@ values-rem: pass
 selectors: pass
 generated-content: pass
 margins-through: pass
+inline-flex: pass
+flex-min-height: pass
+grid-calc: pass
+images-fluid: pass

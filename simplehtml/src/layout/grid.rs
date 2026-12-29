@@ -265,14 +265,7 @@ fn template(
     gap: f32,
 ) -> Vec<Track> {
     let Some(r) = repeat else { return given.to_vec() };
-    let fixed = |t: &Track, of: f32| {
-        let b = |b: Breadth| match b {
-            Breadth::Px(v) => Some(v),
-            Breadth::Percent(p) => Some(p / 100.0 * of),
-            _ => None,
-        };
-        b(t.max).or(b(t.min)).unwrap_or(0.0)
-    };
+    let fixed = |t: &Track, of: f32| t.max.of(of).or(t.min.of(of)).unwrap_or(0.0);
     let times = match room {
         Some(room) => {
             let rest: f32 = given.iter().map(|t| fixed(t, room)).sum::<f32>() + gap * given.len() as f32;
@@ -517,9 +510,8 @@ fn size(
     let shown = (0..n).filter(|&i| !is(empty, i)).count();
     let gaps = gap * shown.saturating_sub(1) as f32;
     let fixed = |b: Breadth| match b {
-        Breadth::Px(v) => Some(v),
-        Breadth::Percent(p) => of.map(|of| p / 100.0 * of),
-        _ => None,
+        Breadth::Percent(_) | Breadth::Calc { .. } => of.and_then(|of| b.of(of)),
+        _ => b.of(0.0),
     };
     let flexible = |t: &Track| matches!(t.max, Breadth::Fr(_));
     let mut base: Vec<f32> = tracks

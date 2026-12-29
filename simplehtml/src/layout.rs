@@ -2300,7 +2300,7 @@ impl<'a> Engine<'a> {
             kept.text_bytes = 0;
             kept.rtl_nodes.clear();
             kept.layers = false;
-            kept.items = doc.styles.iter().any(|s| s.display == Display::Flex || s.is_grid());
+            kept.items = doc.styles.iter().any(|s| s.is_flex() || s.is_grid());
             for (i, n) in doc.nodes.iter().enumerate() {
                 kept.layers |= matches!(n.kind, Kind::Dialog { .. } | Kind::Popover { .. });
                 for &c in &n.children {
@@ -2606,8 +2606,7 @@ impl<'a> Engine<'a> {
     }
 
     fn is_block(&self, id: NodeId) -> bool {
-        !matches!(self.display(id), Display::Inline | Display::InlineBlock | Display::None)
-            || self.is_float(id)
+        self.display(id).is_block_level() || self.is_float(id)
     }
 
     /// A float: laid out as a block (CSS 2.1 9.7), beside what follows.
@@ -2720,7 +2719,7 @@ impl<'a> Engine<'a> {
         // In a flex or grid container, a `display: contents` child's
         // children are items in its place.
         let s = self.style(id);
-        if (s.display == Display::Flex || s.is_grid()) && kids.iter().any(|&k| self.style(k).contents) {
+        if (s.is_flex() || s.is_grid()) && kids.iter().any(|&k| self.style(k).contents) {
             let mut all = Vec::with_capacity(kids.len());
             for k in kids {
                 self.through_contents(k, 0, &mut all);
@@ -2775,7 +2774,7 @@ impl<'a> Engine<'a> {
             return known == 2;
         }
         let holds = depth <= 8
-            && !matches!(self.display(id), Display::InlineBlock)
+            && !self.display(id).is_inline_box()
             && self.shown(id).any(|c| self.is_block(c) || self.holds_block(c, depth + 1));
         if depth == 0
             && let Some(known) = self.holds.get(id as usize)
@@ -2993,6 +2992,7 @@ impl<'a> Engine<'a> {
                     | Display::InlineBlock
                     | Display::TableCaption
                     | Display::Flex
+                    | Display::InlineFlex
             )
             || self.style(id).is_grid()
             || matches!(self.node(id).kind, Kind::Image(_) | Kind::Placeholder(_))
@@ -3007,7 +3007,7 @@ impl<'a> Engine<'a> {
         }
         // A parent is an element, so its style's `display` is its own.
         let parent = self.style(self.parents[id as usize]);
-        id != 0 && (parent.display == Display::Flex || parent.is_grid())
+        id != 0 && (parent.is_flex() || parent.is_grid())
     }
 
     fn is_table_part(&self, id: NodeId) -> bool {
@@ -3195,7 +3195,7 @@ impl<'a> Engine<'a> {
         let shut = clip && cap <= 0.0 && pb <= 0.0 && forced.is_none() && !cell;
         let kids = if shut { Vec::new() } else { self.shown_children(id) };
         let link = self.link_of(id).map(|l| (id, l));
-        let mut flow = if self.display(id) == Display::Flex {
+        let mut flow = if s.is_flex() {
             let given = match (given_height, ratio_height) {
                 (Length::Px(_) | Length::Percent(_) | Length::Calc(_), _) => {
                     Some(content_size(s, s.height, height_base, edges))
@@ -3204,7 +3204,7 @@ impl<'a> Engine<'a> {
                 _ => forced.map(|f| (f - pt - pb - b[0] - b[2]).max(0.0)),
             };
             let outer = std::mem::take(&mut self.floats);
-            let laid = self.flex(id, &kids, link, cx, cy, cwid, given, opacity);
+            let laid = self.flex(id, &kids, link, cx, cy, cwid, given, lo, opacity);
             self.floats = outer;
             laid
         } else if s.is_grid() {
@@ -3242,7 +3242,9 @@ impl<'a> Engine<'a> {
         }
         if let Length::Px(_) | Length::Percent(_) | Length::Calc(_) = given_height {
             let want = content_size(s, s.height, height_base, edges).min(hi).max(lo) + edges;
-            height = if clip { want } else { height.max(want) };
+            // Hidden text can't be cut short: `height: 0` on a hidden copy of
+            // a label in bold, there to keep its width, takes no height.
+            height = if clip || !s.visible { want } else { height.max(want) };
         } else if let Some(h) = ratio_height {
             let want = h.min(hi).max(lo) + edges;
             height = if clip { want } else { height.max(want) };
@@ -3339,7 +3341,11 @@ impl<'a> Engine<'a> {
             && (self.is_absolute(id)
                 || matches!(
                     self.display(id),
-                    Display::Block | Display::ListItem | Display::Flex | Display::InlineBlock
+                    Display::Block
+                        | Display::ListItem
+                        | Display::Flex
+                        | Display::InlineBlock
+                        | Display::InlineFlex
                 ))
     }
 
@@ -4267,7 +4273,7 @@ impl<'a> Engine<'a> {
                     link,
                 });
             }
-            _ if s.display == Display::InlineBlock => {
+            _ if s.display.is_inline_box() => {
                 let (min, max) = self.intrinsic_of(id);
                 let edges = self.h_padding_border(s, avail);
                 let mut w = match s.width {
@@ -4293,7 +4299,10 @@ impl<'a> Engine<'a> {
                 let laid = if self.widths_only { Laid::default() } else { self.laid_aside(id, w).0 };
                 let ml = px(s.margin[3], avail).max(0.0);
                 let mr = px(s.margin[1], avail).max(0.0);
-                let baseline = laid.last_baseline.unwrap_or(laid.height);
+                // A flex container's is its first line's, an inline block's its last.
+                let line =
+                    if s.display == Display::InlineFlex { laid.first_baseline } else { laid.last_baseline };
+                let baseline = line.unwrap_or(laid.height);
                 out.push(Piece::Atomic {
                     node: id,
                     width: w + ml + mr,
@@ -5867,7 +5876,7 @@ impl<'a> Engine<'a> {
             // the room there is, as in Chrome: what's in it doesn't say.
             let share = matches!(self.style(id).width, Length::Percent(_) | Length::Calc(_));
             if self.fixed_table(id) && share { (min, crate::style::MAX_LENGTH) } else { (min, max) }
-        } else if self.display(id) == Display::Flex {
+        } else if matches!(self.display(id), Display::Flex | Display::InlineFlex) {
             self.flex_intrinsic(id)
         } else if self.style(id).is_grid() {
             self.grid_intrinsic(id)
@@ -6026,8 +6035,11 @@ impl<'a> Engine<'a> {
     /// than with none, which is how its piece was measured: on a line as
     /// long as can be, it's as wide as what's in it, unwrapped.
     fn atom_slack(&mut self, id: NodeId) -> f32 {
+        if let Kind::Image(img) = &self.node(id).kind {
+            return self.image_slack(id, img);
+        }
         let s = self.style(id);
-        if s.display != Display::InlineBlock
+        if !s.display.is_inline_box()
             || s.width != Length::Auto
             || !matches!(self.node(id).kind, Kind::Element)
         {
@@ -6041,6 +6053,18 @@ impl<'a> Engine<'a> {
             if let Length::Px(_) = s.min_width { w.max(sized(s, s.min_width, 0.0, edges)) } else { w }
         };
         (limited(max + edges) - limited(min + edges)).max(0.0)
+    }
+
+    /// The same of a picture that shrinks with what it's in (`max-width:
+    /// 100%`): it's measured with no room, so as nothing, but would be its
+    /// whole width.
+    fn image_slack(&mut self, id: NodeId, img: &Image) -> f32 {
+        let share = |l: Length| matches!(l, Length::Percent(_) | Length::Calc(_));
+        let s = self.style(id);
+        if !share(s.max_width) || share(s.width) {
+            return 0.0;
+        }
+        (self.image_box(id, img, MAX_LENGTH).0 - self.image_box(id, img, 0.0).0).max(0.0)
     }
 
     /// How wide the parts of `word`, in text node `node`, are between the
@@ -6083,9 +6107,8 @@ impl<'a> Engine<'a> {
         }
         let (min, max) = match &self.node(id).kind {
             Kind::Image(img) => {
-                let img = img.clone();
-                let (w, _) = self.image_box(id, &img, 0.0);
-                (w, w)
+                let (w, _) = self.image_box(id, img, 0.0);
+                (w, w + self.image_slack(id, img))
             }
             _ => self.intrinsic_of(id),
         };

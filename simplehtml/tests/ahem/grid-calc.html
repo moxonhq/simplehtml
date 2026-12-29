@@ -1,0 +1,7 @@
+<!DOCTYPE html><!-- first-party --><html><head><style>body{font-size:10px;line-height:20px;margin:8px}.g{display:grid;width:500px;margin-bottom:6px;--pane:120px;--gap:10px}</style></head><body>
+<div id="a" class="g" style="grid-template-columns:var(--pane) minmax(0,calc(100% - var(--pane) - var(--gap)));grid-template-areas:'pane content';column-gap:10px"><div id="a1" style="grid-area:content">content</div><div id="a2" style="grid-area:pane"></div></div>
+<div id="b" class="g" style="grid-template-columns:calc(50% + 10px) calc(50% - 10px)"><div id="b1">x</div><div id="b2">y</div></div>
+<div id="c" class="g" style="grid-template-columns:calc(10% - 200px) 1fr"><div id="c1">x</div><div id="c2">none left</div></div>
+<div id="d" class="g" style="grid-template-columns:repeat(auto-fill,calc(25% - 5px))"><div id="d1"></div><div id="d2"></div><div id="d3"></div><div id="d4"></div><div id="d5">w</div></div>
+<div id="e" class="g" style="grid-template-columns:minmax(calc(100% - 300px),auto) 1fr"><div id="e1">x</div><div id="e2">y</div></div>
+</body></html>

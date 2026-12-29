@@ -91,7 +91,7 @@ pub enum Display {
     Block,
     /// `inline` (and `contents`).
     Inline,
-    /// `inline-block` (and `inline-flex`, `inline-grid` and `inline-table`).
+    /// `inline-block` (and `inline-grid` and `inline-table`; `inline-flex` too in untrusted documents).
     InlineBlock,
     /// `list-item`: a block with a marker.
     ListItem,
@@ -110,6 +110,22 @@ pub enum Display {
     /// A flex container (`display: flex`), in first-party documents only:
     /// in untrusted ones it's a block, as before profiles. See [`Flex`].
     Flex,
+    /// `inline-flex`: a flex container that's in a line as an inline block
+    /// is. In untrusted documents it's an inline block.
+    InlineFlex,
+}
+
+impl Display {
+    /// Whether it goes in a line as one box: `inline-block` or `inline-flex`.
+    pub fn is_inline_box(self) -> bool {
+        matches!(self, Display::InlineBlock | Display::InlineFlex)
+    }
+
+    /// Whether it's block-level: anything but `inline`, an
+    /// [inline box](Self::is_inline_box) and `none`.
+    pub fn is_block_level(self) -> bool {
+        !matches!(self, Display::Inline | Display::None) && !self.is_inline_box()
+    }
 }
 
 /// Flexbox's properties, on a flex container (`display: flex`) and on its
@@ -259,6 +275,13 @@ pub enum Breadth {
     Px(f32),
     /// A percentage of the grid's content box.
     Percent(f32),
+    /// The two together, never less than nothing: `calc(100% - 320px)`.
+    Calc {
+        /// The percentage, as written.
+        percent: f32,
+        /// CSS pixels added to it.
+        px: f32,
+    },
     /// A share of the room left (`fr`): only ever a track's most.
     Fr(f32),
     /// As much as what's in it asks for.
@@ -267,6 +290,18 @@ pub enum Breadth {
     MinContent,
     /// As wide as what's in it is on one line.
     MaxContent,
+}
+
+impl Breadth {
+    /// Its size in a grid `whole` wide (or high), if what's in it has no say.
+    pub(crate) fn of(self, whole: f32) -> Option<f32> {
+        match self {
+            Breadth::Px(v) => Some(v),
+            Breadth::Percent(p) => Some(p / 100.0 * whole),
+            Breadth::Calc { percent, px } => Some((percent / 100.0 * whole + px).max(0.0)),
+            _ => None,
+        }
+    }
 }
 
 impl Track {
@@ -1559,6 +1594,10 @@ impl Style {
                 let breadth = |b: Breadth| match b {
                     Breadth::Px(v) => within("track size", v, 0.0..=MAX_LENGTH),
                     Breadth::Percent(v) => within("track size", v, 0.0..=MAX_PERCENT),
+                    Breadth::Calc { percent, px } => {
+                        within("track size", percent, -MAX_PERCENT..=MAX_PERCENT)?;
+                        within("track size", px, -MAX_LENGTH..=MAX_LENGTH)
+                    }
                     Breadth::Fr(v) => within("track share", v, 0.0..=MAX_FLEX),
                     _ => Ok(()),
                 };
@@ -1717,14 +1756,21 @@ impl Style {
     /// Whether this style has what only first-party and web pages get (flexbox and
     /// [`Extras`]).
     pub fn first_party_only(&self) -> bool {
-        self.display == Display::Flex || self.flex.is_some() || self.extras.is_some()
+        self.is_flex() || self.flex.is_some() || self.extras.is_some()
     }
 
-    /// This style as untrusted content gets it: a flex container is a block,
-    /// and none of the [`Extras`].
+    /// Whether it's a flex container (`display: flex` or `inline-flex`).
+    pub fn is_flex(&self) -> bool {
+        matches!(self.display, Display::Flex | Display::InlineFlex)
+    }
+
+    /// This style as untrusted content gets it: a flex container is a block
+    /// (or an inline block), and none of the [`Extras`].
     pub fn untrusted(&mut self) {
-        if self.display == Display::Flex {
-            self.display = Display::Block;
+        match self.display {
+            Display::Flex => self.display = Display::Block,
+            Display::InlineFlex => self.display = Display::InlineBlock,
+            _ => {}
         }
         self.flex = None;
         self.extras = None;
@@ -1921,9 +1967,10 @@ impl Style {
         self.extras.as_ref().map_or(&[], |x| &x.shadows)
     }
 
-    /// Whether its box is block-level: anything but `inline`, `inline-block` and `none`.
+    /// Whether its box is block-level: anything but `inline`, `inline-block`,
+    /// `inline-flex` and `none`.
     pub fn is_block_level(&self) -> bool {
-        !matches!(self.display, Display::Inline | Display::InlineBlock | Display::None)
+        self.display.is_block_level()
     }
 
     /// Applies a logical property (`padding-inline`, `inline-size`) as the
@@ -2285,8 +2332,8 @@ impl Style {
             self.extras().display_grid = false;
         }
         match name {
-            "display" if lower == "flex" => {
-                self.display = Display::Flex;
+            "display" if matches!(lower, "flex" | "inline-flex") => {
+                self.display = if lower == "flex" { Display::Flex } else { Display::InlineFlex };
                 flex(self);
             }
             "flex-direction" => {
@@ -3310,6 +3357,10 @@ fn breadth(t: &str, em: f32) -> Option<Breadth> {
                 // grid: its limit, as tracks have no such size.
                 Length::Calc(c) if c.max < MAX_LENGTH => Breadth::Px(c.max.max(c.min).max(0.0)),
                 Length::Calc(c) if c.min > 0.0 => Breadth::Px(c.min),
+                // `calc(100% - 320px)`: what a column of a given width leaves.
+                Length::Calc(c) if c.percent.abs() <= MAX_PERCENT && c.px.abs() <= MAX_LENGTH => {
+                    Breadth::Calc { percent: c.percent, px: c.px }
+                }
                 _ => return None,
             }
         }
@@ -3329,7 +3380,7 @@ fn track(t: &str, em: f32) -> Option<Track> {
         return (!matches!(min, Breadth::Fr(_))).then_some(Track { min, max });
     }
     if let Some(inner) = t.strip_prefix("fit-content(").and_then(|r| r.strip_suffix(')')) {
-        let max = breadth(inner.trim(), em).filter(|b| matches!(b, Breadth::Px(_) | Breadth::Percent(_)))?;
+        let max = breadth(inner.trim(), em).filter(|b| b.of(0.0).is_some())?;
         return Some(Track { min: Breadth::Auto, max });
     }
     let b = breadth(t, em)?;
@@ -3384,7 +3435,7 @@ fn track_list(v: &str, em: f32) -> Option<TrackList> {
             match count.trim() {
                 c @ ("auto-fill" | "auto-fit") => {
                     // One a list, and only of sizes it can count.
-                    let fixed = |b: Breadth| matches!(b, Breadth::Px(_) | Breadth::Percent(_));
+                    let fixed = |b: Breadth| b.of(0.0).is_some();
                     if auto.is_some() || !tracks.iter().all(|t| fixed(t.min) || fixed(t.max)) {
                         return None;
                     }
