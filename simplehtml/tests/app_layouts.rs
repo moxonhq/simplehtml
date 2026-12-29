@@ -1035,6 +1035,31 @@ fn an_inline_grid_is_as_wide_as_its_columns() {
     assert_eq!(l.boxes[&by_id(&doc, "g")].w, 32.0 + 4.0 + 30.0);
 }
 
+#[test]
+fn inline_flex_is_a_flex_box_in_a_line_and_an_inline_block_in_mail() {
+    let html = "<style>body { margin: 0 }</style>go <span id=f style='display: inline-flex; gap: 10px; \
+                height: 40px; align-items: center'><b id=a>ab</b><i id=b>cd</i></span> on";
+    let (doc, l) = first_party(html, 400.0);
+    let of = |id: &str| l.boxes[&by_id(&doc, id)];
+    // Both words, at 8px a character, and the gap; as high as it says.
+    assert_eq!((of("f").w, of("f").h), (42.0, 40.0));
+    assert_eq!(of("b").x - of("a").x, 26.0);
+    assert_eq!(of("a").y - of("f").y, (40.0 - of("a").h) / 2.0);
+    let mail = normalize(html);
+    assert!(mail.styles.iter().all(|s| !s.first_party_only()));
+    assert!(mail.styles.iter().any(|s| s.display == simplehtml::style::Display::InlineBlock));
+}
+
+#[test]
+fn a_fluid_picture_too_wide_for_its_box_shrinks_to_fit() {
+    let (doc, l) = first_party(
+        "<style>body { margin: 0 } img { max-width: 100% }</style><div style='width: 100px'>\
+         <span style='display: inline-block'><img id=p src='https://a.example/x.png' width=300 height=30></span></div>",
+        400.0,
+    );
+    assert_eq!(l.boxes[&by_id(&doc, "p")].w, 100.0);
+}
+
 // ---- host elements (m7 #1042) ----
 
 const HOSTS: &str = "<style>body { margin: 0 } p { margin: 0; height: 20px }</style>\

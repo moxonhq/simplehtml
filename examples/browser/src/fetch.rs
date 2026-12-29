@@ -20,7 +20,7 @@ const MOST_PAGE: u64 = 8 << 20;
 const TIMEOUT: Duration = Duration::from_secs(30);
 /// The most stylesheets a page's `<link>`s bring in: past these, the rest
 /// are left out.
-const MOST_SHEETS: usize = 16;
+const MOST_SHEETS: usize = 64;
 /// The biggest stylesheet read, in bytes: a bigger one is left out.
 const MOST_SHEET: u64 = 1 << 20;
 /// How long a stylesheet may take to come. They come at once, each on a
