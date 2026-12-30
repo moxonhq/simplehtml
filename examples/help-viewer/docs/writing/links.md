@@ -2,7 +2,7 @@
 
 The program showing the help can be asked to do something by a link in a
 scheme it chose. This viewer allows two, `app:` and `settings:`, and hands
-them to a callback the program gives it, as IdealOS's Help opens an app or a
+them to a callback the program gives it, as Moxon's Help opens an app or a
 Settings pane.
 
 ## Try them

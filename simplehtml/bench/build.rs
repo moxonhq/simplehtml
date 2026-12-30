@@ -50,7 +50,7 @@ fn main() {
                         "help" | "store" | "editor" => simplehtml::Profile::FirstParty,
                         _ => simplehtml::Profile::Untrusted,
                     };
-                    // With the schemes IdealOS gives first-party pages.
+                    // With the schemes Moxon gives first-party pages.
                     let limits = simplehtml::Limits {
                         link_schemes: &["app:", "settings:", "doc:"],
                         image_schemes: &["blob:"],

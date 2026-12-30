@@ -1,4 +1,4 @@
-//! Text: measured for layout and drawn, both with cosmic-text, as the IdealOS
+//! Text: measured for layout and drawn, both with cosmic-text, as the Moxon
 //! compositor does, so a page's lines come out as they do there.
 
 use cosmic_text::fontdb::Database;

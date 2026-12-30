@@ -5,7 +5,7 @@ It turns HTML into a tree with computed styles, lays the tree out at any
 width, and draws it. It runs no JavaScript and fetches nothing unless you
 let it.
 
-It was written for [IdealOS](https://github.com/IdealOS/m7), which shows
+It was written for [Moxon](https://github.com/moxonhq/moxon-os), which shows
 mail, feed items, help pages and app store listings with it.
 
 ## The crates

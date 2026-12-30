@@ -26,7 +26,7 @@ fuzz_target!(|data: &[u8]| {
     let doc = simplehtml::normalize(&html);
     simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
     // And as a first-party page, which reads more CSS (flexbox, shadows,
-    // gradients, grid, positioning: IdealOS/m7#713).
+    // gradients, grid, positioning: moxonhq/moxon-os#713).
     let doc = simplehtml::normalize_first_party(&html);
     simplehtml_fuzz::check(&doc, &WIDTHS, &|_| None);
 });

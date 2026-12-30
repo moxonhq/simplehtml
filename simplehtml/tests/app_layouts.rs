@@ -1,4 +1,4 @@
-//! What first-party pages get for app layouts (IdealOS/m7#713): box shadows,
+//! What first-party pages get for app layouts (moxonhq/moxon-os#713): box shadows,
 //! gradients, `aspect-ratio`, `object-fit`, `:hover` and `:focus`,
 //! positioning and grid. Each is laid out with the fixed-width stand-in for
 //! fonts (every character half the font size wide), and each is checked to
@@ -746,7 +746,7 @@ fn positioned_boxes_are_painted_over_the_flow_in_page_order() {
     assert!(matches!(l.paints[clipped - 1], Paint::Clip { rect } if rect.h == 20.0), "{:?}", l.paints);
 }
 
-// ---- dialogs and popovers (m7 #1043) ----
+// ---- dialogs and popovers (moxon-os #1043) ----
 
 const DIALOGS: &str = "<style>body { margin: 0 } p { margin: 0; height: 20px }</style>\
     <p id=before>a</p>\
@@ -1060,7 +1060,7 @@ fn a_fluid_picture_too_wide_for_its_box_shrinks_to_fit() {
     assert_eq!(l.boxes[&by_id(&doc, "p")].w, 100.0);
 }
 
-// ---- host elements (m7 #1042) ----
+// ---- host elements (moxon-os #1042) ----
 
 const HOSTS: &str = "<style>body { margin: 0 } p { margin: 0; height: 20px }</style>\
     <p>Before</p>\
@@ -1136,7 +1136,7 @@ fn positioned_boxes_and_dialogs_in_a_drawn_hosts_fallback_arent_drawn() {
     assert_eq!((fills(&hosted), hosted.top_layer.len()), (0, 0));
 }
 
-// ---- forms (m7 #1044) ----
+// ---- forms (moxon-os #1044) ----
 
 const FORM: &str = "<style>body { margin: 0 }</style>\
     <form id=f action=--save>\

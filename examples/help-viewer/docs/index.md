@@ -1,6 +1,6 @@
 # Welcome
 
-This is **help-viewer**, an example of [simplehtml](https://github.com/IdealOS/simplehtml)
+This is **help-viewer**, an example of [simplehtml](https://github.com/moxonhq/simplehtml)
 showing a folder of help pages. Every page here is an ordinary HTML or
 Markdown file. The bar at the top and the contents on the left are
 simplehtml pages too.

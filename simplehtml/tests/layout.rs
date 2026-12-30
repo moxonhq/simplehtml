@@ -104,7 +104,7 @@ fn lines_break_inside_words_where_unicode_allows() {
 
 #[test]
 fn a_page_is_as_narrow_as_its_words_break() {
-    // IdealOS/m7#1170: a long web address made the page as wide as all of
+    // moxonhq/moxon-os#1170: a long web address made the page as wide as all of
     // it, and so shown at half its size. 8 px a character.
     let fit = |html: &str| {
         let doc = simplehtml::normalize(&format!("<body style='margin:0'>{html}</body>"));

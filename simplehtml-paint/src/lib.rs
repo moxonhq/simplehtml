@@ -32,7 +32,7 @@
 //! nested clips. Colours
 //! are blended in sRGB, as browsers do. Pictures come from your [`Images`]
 //! ([`Pictures`] holds those a `simplehtml::pictures::PictureLoader` loaded);
-//! an image with none draws as a faint grey box, as in IdealOS. The note a
+//! an image with none draws as a faint grey box, as in Moxon. The note a
 //! truncated layout needs ([`Layout::truncated`]) is the caller's to draw.
 
 #![warn(missing_docs)]
