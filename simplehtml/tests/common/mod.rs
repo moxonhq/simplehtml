@@ -27,7 +27,7 @@ pub fn profile_of(path: &Path) -> Profile {
 }
 
 /// The schemes the corpus's first-party pages' own links and pictures use,
-/// as IdealOS gives them: an app, a Settings section, a document, a blob.
+/// as Moxon gives them: an app, a Settings section, a document, a blob.
 pub const LINK_SCHEMES: [&str; 3] = ["app:", "settings:", "doc:"];
 pub const IMAGE_SCHEMES: [&str; 1] = ["blob:"];
 

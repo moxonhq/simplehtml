@@ -763,7 +763,7 @@ fn validation_refuses_flexbox_in_untrusted_content() {
 }
 
 /// A first-party page whose embedder gives its links and pictures its own
-/// schemes, as IdealOS does.
+/// schemes, as Moxon does.
 fn with_schemes(page: &str) -> Doc {
     let limits = Limits {
         link_schemes: &["app:", "settings:", "doc:"],
@@ -812,7 +812,7 @@ fn first_party_buttons_keep_custom_commands_and_untrusted_ones_dont() {
     let open = doc.command(button(&doc, "Open Terminal")).unwrap();
     assert_eq!((open.name.as_str(), open.target.as_deref()), ("--open-terminal", None));
     // Only custom commands; a bad name is none.
-    // A built-in command is kept, for the renderer to carry out (m7 #1043).
+    // A built-in command is kept, for the renderer to carry out (moxon-os #1043).
     let standard = doc.command(button(&doc, "Standard")).unwrap();
     assert!(standard.is_built_in() && standard.name == "show-modal");
     assert_eq!(doc.command(button(&doc, "Bad")), None);

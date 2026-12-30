@@ -1,6 +1,6 @@
 //! `markdown-preview`: a Markdown file in a window, drawn again whenever
 //! it's saved, with simplehtml. Markdown becomes HTML with pulldown-cmark,
-//! styled like the IdealOS Editor's preview; pictures load from beside the
+//! styled like the Moxon Editor's preview; pictures load from beside the
 //! file. `--png` writes the page to a PNG instead.
 //!
 //! Run `markdown-preview --help` for its options.

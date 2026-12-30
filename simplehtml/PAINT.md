@@ -51,7 +51,7 @@ bottom, left**, as in CSS.
   less the widths of the sides it meets) instead. An inline box over more
   than one line has a part on each, with the left side and its corners only
   on the first and the right side and its corners only on the last.
-- `Dashed` and `Dotted` may be drawn solid; the IdealOS compositor does.
+- `Dashed` and `Dotted` may be drawn solid; the Moxon compositor does.
 - A table's collapsed borders (`border-collapse: collapse`) are not in its
   cells' `Border`s: each line comes once, after the cells, as a `Fill`, or as
   a `Border` with one side when it is dashed or dotted. A solid line that is
@@ -89,7 +89,7 @@ reaches past the image's content box, a `Clip` to that box is around it.) `node`
 - `Relative`: next to the page;
 - `None`: no source.
 
-When you have no picture, draw a placeholder; the IdealOS compositor draws a
+When you have no picture, draw a placeholder; the Moxon compositor draws a
 light grey box with a 1-pixel edge. `opacity` runs from 0 to 1. The image's
 natural size, which you passed to `layout` as `image_size`, decides how much
 room the image was given.

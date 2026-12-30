@@ -95,7 +95,7 @@ td { padding: 3px 16px 3px 0; } code { font-family: monospace; background: #eff1
 <li><a href=\"https://example.com/\">example.com</a></li>
 <li><a href=\"https://en.wikipedia.org/wiki/HTML\">Wikipedia: HTML</a></li>
 <li><a href=\"https://www.rust-lang.org/\">rust-lang.org</a></li>
-<li><a href=\"https://github.com/IdealOS/simplehtml\">simplehtml on GitHub</a></li>
+<li><a href=\"https://github.com/moxonhq/simplehtml\">simplehtml on GitHub</a></li>
 </ul>
 <h2>Keys</h2>
 <table>

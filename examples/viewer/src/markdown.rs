@@ -1,6 +1,6 @@
 //! Markdown to HTML, for the help viewer and the Markdown preview.
 
-/// The look of a Markdown page: close to the IdealOS Editor's preview.
+/// The look of a Markdown page: close to the Moxon Editor's preview.
 const STYLE: &str = "
 body { margin: 0; padding: 24px 32px; font-family: sans-serif; font-size: 15px; line-height: 1.55; color: #1f2328; background: #ffffff; }
 h1 { font-size: 28px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid #d8dee4; }

@@ -1,7 +1,7 @@
 //! `help-viewer`: a help or docs viewer built on simplehtml. It shows a
 //! folder of HTML and Markdown pages with a contents list, back and
 //! forward, find in page, search across pages and dark mode, and hands
-//! `app:` and `settings:` links to the program, as IdealOS's Help does.
+//! `app:` and `settings:` links to the program, as Moxon's Help does.
 //!
 //! Run `help-viewer --help` for its options.
 

@@ -5,7 +5,7 @@
 //! ([`ImageSrc`]); layout gives each the room its `width` and `height` say, or
 //! the size a decoded picture has; and a painter draws them. A
 //! [`PictureLoader`] turns a source into pixels. Write your own to apply your
-//! app's policy (IdealOS fetches remote pictures in a sandbox, and only when
+//! app's policy (Moxon fetches remote pictures in a sandbox, and only when
 //! the user lets it), or use the `simplehtml-pictures` crate's.
 //!
 //! Loading can happen whenever suits: the page can be laid out and drawn

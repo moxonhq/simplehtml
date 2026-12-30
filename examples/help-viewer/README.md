@@ -1,7 +1,7 @@
 # help-viewer
 
 A help or docs viewer built on simplehtml, doing the job simplehtml does for
-IdealOS's Help: a folder of HTML and Markdown pages in a window.
+Moxon's Help: a folder of HTML and Markdown pages in a window.
 
 ```sh
 cargo run -p help-viewer                 # the example docs in docs/
@@ -20,7 +20,7 @@ cargo run -p help-viewer -- path/to/docs # your own folder
 - **Dark mode:** Cmd-D turns the light pages dark, with
   `simplehtml::theme`.
 - **Links to the program:** `app:` and `settings:` links are handed to a
-  callback (`help::Schemes`), as IdealOS's Help opens an app or a Settings
+  callback (`help::Schemes`), as Moxon's Help opens an app or a Settings
   pane. This example only says what it would open.
 
 The bar and the contents are simplehtml pages too, made again when they

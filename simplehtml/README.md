@@ -4,7 +4,7 @@ A small, bounded HTML renderer for content you don't trust, such as email.
 It turns HTML into a tree with computed styles, lays that tree out at any
 width, and gives you a list of draw commands. Drawing them is up to you.
 
-It was written for [IdealOS](https://github.com/IdealOS/m7). There it shows
+It was written for [Moxon](https://github.com/moxonhq/moxon-os). There it shows
 mail, feed items, help pages and app store listings.
 
 ## What it does
@@ -98,7 +98,7 @@ tree.
 ## Your own link schemes
 
 A first-party page's own links may use schemes you name, besides the web's.
-IdealOS gives its help pages `app:`, `settings:` and `doc:`, for example:
+Moxon gives its help pages `app:`, `settings:` and `doc:`, for example:
 
 ```rust,ignore
 let limits = Limits { link_schemes: &["app:"], ..Limits::of(Profile::FirstParty) };
